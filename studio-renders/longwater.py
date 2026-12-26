@@ -94,10 +94,11 @@ def landscape(near=True,cam=None,backdrop=True):
     random.seed(11); lw=lawnmat(); gm=grassmat('gblade',(.06,.088,.022),(.14,.155,.045)); T=tuft('lawnT',gm,46,.13,(.035,.075),.0032,.6)
     HP=[(-3,-2,22.4,9.7),(5.5,-9.6,22.4,.3)]
     drive=pbr('drive','wall.plaster-white',3.0,tint=(.8,.78,.75),sat=.3,val=.75,rough=.8,bump=.2)
+    N_=34 if cam and cam[1]>24 else 24   # the rear camera stands on the lawn edge, so the grass runs on behind it
     def fn(x,y):
-        d=max(0,max(-14-x,x-34,-26-y,y-24)); return min(d*.05,1.0)*math.sin(x*.05+1)*math.cos(y*.06)*1.3+ (max(0,d-20)*.045)
-    g=ground('far',-150,-120,170,260,-.02,lw,holes=[(-14,-26,34,24)],res=(90,100),fn=fn)
-    g2=ground('near',-14,-26,34,24,0,lw,holes=[(5.6,-9.5,22.3,9.5),(6.3,9.0,22.3,13.0),(-3,.5,20,9),(-14,1.0,-3,8.2)])
+        d=max(0,max(-14-x,x-34,-26-y,y-N_)); return min(d*.05,1.0)*math.sin(x*.05+1)*math.cos(y*.06)*1.3+ (max(0,d-20)*.045)
+    g=ground('far',-150,-120,170,260,-.02,lw,holes=[(-14,-26,34,N_)],res=(90,100),fn=fn)
+    g2=ground('near',-14,-26,34,N_,0,lw,holes=[(5.6,-9.5,22.3,9.5),(6.3,9.0,22.3,13.0),(-3,.5,20,9),(-14,1.0,-3,8.2)])
     paving('drive',-14,1.0,-3,8.2,.03,drive,2.4,1.2,.02,.05)
     if near: scatter(g2,T,85,.7,1.35)
     # stepping path to entry
