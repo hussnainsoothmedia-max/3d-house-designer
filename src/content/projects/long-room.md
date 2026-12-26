@@ -22,6 +22,6 @@ gallery:
 ---
 Tall rooms photograph well and are often cold to sit in. We used this study to find out what brings one back to a human scale.
 
-Three moves did it. Beams at regular spacing give the ceiling a rhythm. Oak panels stop at door height, so the wall beside you feels like a normal room. And the lamps over the table hang low, making a room within the room.
+Three moves did it. Beams at regular spacing give the ceiling a rhythm. Oak panels stop just above the door, so the wall beside you feels like a normal room. And the lamps over the table hang low, making a room within the room.
 
 The clay version of this image was made first. If the light works without color, the materials only make it better.

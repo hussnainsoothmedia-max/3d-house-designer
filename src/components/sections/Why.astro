@@ -4,10 +4,10 @@ import room from '~/assets/renders/room-d.webp';
 import { reasons } from '~/data/reasons';
 /** Notes point at real features in the render, positioned in percent of the 16:9 image. */
 const notes = [
-  { x: 27, y: 33, text: 'Formwork joints follow the real board height' },
-  { x: 62, y: 21, text: 'Shelves are filled, so the scale reads' },
-  { x: 80, y: 47, text: 'Panels stop at door height' },
-  { x: 66, y: 91, text: 'Tree shadows come from trees that are really in the model' },
+  { x: 27, y: 31, text: 'Formwork joints follow the real board height' },
+  { x: 56, y: 17.5, text: 'Shelves are filled, so the scale reads' },
+  { x: 93, y: 29.5, text: 'Panels stop just above the door' },
+  { x: 13, y: 91, text: 'Tree shadows come from trees that are really in the model' },
 ];
 ---
 <section class="why on-paper section" id="why" data-section="why">
@@ -29,7 +29,7 @@ const notes = [
   .why h2 { max-width: 11em; }
   .why__figure { position: relative; margin: clamp(2.5rem, 5.5vw, 5.5rem) 0 0 calc(var(--gutter) + 8vw); }
   .why__frame { aspect-ratio: 16 / 9; }
-  .notes li { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 0.6rem; transform: translate(-0.95rem, -50%); }
+  .notes li { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 0.6rem; width: max-content; transform: translate(-0.95rem, -50%); }
   .notes li.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 0.95rem), -50%); text-align: right; }
   .dot { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; font-size: 0.875rem; font-weight: 600; color: var(--ink); background: var(--gold); }
   .txt { max-width: 15rem; padding: 0.4rem 0.75rem; font-size: 0.875rem; line-height: 1.35; color: var(--white); background: rgb(16 24 32 / 0.86); border-radius: 2px; }
@@ -42,7 +42,7 @@ const notes = [
     .why__figure { margin-left: 0; }
     .txt { padding: 0; font-size: var(--fs-small); color: var(--ink-soft); background: none; max-width: none; }
     .notes { display: grid; gap: 0.75rem; padding: 1.25rem var(--gutter) 0; }
-    .notes li, .notes li.flip { position: static; flex-direction: row; transform: none; text-align: left; }
+    .notes li, .notes li.flip { position: static; width: auto; flex-direction: row; transform: none; text-align: left; }
     .reasons { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 40rem) { .reasons { grid-template-columns: 1fr; gap: 2rem; } .why__frame { aspect-ratio: 5 / 4; } }
