@@ -42,7 +42,7 @@ import linesPortrait from '~/assets/renders/lw-lines-m.webp';
   .hero__lines { z-index: -2; display: none; background: var(--midnight); }
   :global(.motion) .hero__lines { display: block; }
   .hero__edge { position: absolute; inset: 0 auto 0 0; z-index: -1; width: 2px; background: var(--gold); opacity: 0; }
-  .hero__shade { position: absolute; inset: 0; z-index: -1; --nav-shade: linear-gradient(to bottom, rgb(16 24 32 / 0.62), transparent 9.5rem); background: var(--nav-shade), linear-gradient(to top, rgb(16 24 32 / 0.92) 5%, rgb(16 24 32 / 0.55) 27%, transparent 60%); }
+  .hero__shade { position: absolute; inset: 0; z-index: -1; --nav-shade: linear-gradient(to bottom, rgb(16 24 32 / 0.62), transparent 9.5rem); background: var(--nav-shade), linear-gradient(to top, rgb(16 24 32 / 0.92) 3rem, rgb(16 24 32 / 0.58) 16.5rem, transparent 33rem); }
 
   .hero__body { display: grid; grid-template-columns: 1fr minmax(18rem, 24.5rem); align-items: end; gap: 2rem clamp(2rem, 5vw, 6rem); width: 100%; padding-block: calc(var(--nav-h) + 40svh) clamp(2.25rem, 4.6vh, 3.5rem); }
   .hero__title { font-size: var(--fs-hero); line-height: 1.02; letter-spacing: -0.04em; text-wrap: nowrap; }
@@ -64,7 +64,7 @@ import linesPortrait from '~/assets/renders/lw-lines-m.webp';
 
   @media (max-width: 64rem) {
     .hero__body { grid-template-columns: 1fr; padding-top: calc(var(--nav-h) + 46svh); }
-    .hero__title { font-size: clamp(2.35rem, 9.6vw, 6rem); }
+    .hero__title { font-size: clamp(1.85rem, 9.6vw, 6rem); }
     .hero__side p { max-width: 34rem; }
     .hero__scroll { display: none; }
   }
@@ -73,6 +73,21 @@ import linesPortrait from '~/assets/renders/lw-lines-m.webp';
     .hero__media { bottom: 26%; }
     .hero__media :global(img) { object-position: 50% 60%; }
     .hero__shade { background: var(--nav-shade), linear-gradient(to top, var(--midnight) 26.5%, rgb(16 24 32 / 0.62) 37%, transparent 60%); }
+  }
+  /* Small phones: keep the main button above the fold */
+  @media (max-height: 44rem) and (max-width: 40rem) {
+    .hero { min-height: 100svh; }
+    .hero__body { gap: 1rem; padding-top: calc(var(--nav-h) + 24svh); padding-bottom: 1.25rem; }
+    .hero__side p { font-size: var(--fs-small); }
+    .hero__cta { margin-top: 1rem; }
+  }
+  /* Phones on their side */
+  @media (max-height: 30rem) and (orientation: landscape) {
+    .hero { min-height: 100svh; }
+    .hero__body { grid-template-columns: 1fr 19rem; gap: 1.5rem; padding-top: calc(var(--nav-h) + 1rem); }
+    .hero__title { font-size: min(5.2vw, 3.2rem); }
+    .hero__side p { font-size: var(--fs-small); line-height: 1.45; }
+    .hero__cta { gap: 0.5rem; margin-top: 0.9rem; } .hero__cta .btn { min-height: 2.75rem; padding: 0.5rem 0.9rem; font-size: var(--fs-small); }
   }
   @media (max-width: 30rem) { .hero__cta .btn { flex: 1 1 100%; } }
 </style>

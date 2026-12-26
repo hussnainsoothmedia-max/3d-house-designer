@@ -1,4 +1,4 @@
-import { $$ } from './env';
+import { $$, motionAllowed } from './env';
 
 const header = document.querySelector<HTMLElement>('[data-header]')!;
 const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
@@ -26,6 +26,21 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
 });
 matchMedia('(min-width: 60.01rem)').addEventListener('change', (e) => e.matches && setMenu(false));
+
+// Smooth scrolling lives here, not in CSS: ScrollTrigger measures the page by moving it, which cancels a CSS smooth scroll
+// and leaves links such as /#services stuck at the top when they arrive from another page.
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+  if (!link || link.pathname !== location.pathname || link.origin !== location.origin) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  e.preventDefault();
+  if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+  target.scrollIntoView({ behavior: motionAllowed ? 'smooth' : 'auto' });
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+});
 
 // Mark the section being read. Sections without a nav entry clear the mark.
 const sections = $$('[data-section]');

@@ -1,5 +1,9 @@
 import gsap from 'gsap';
 
+/** Storage can be blocked by privacy settings; then the intro simply plays each time. */
+const seenIntro = () => { try { return sessionStorage.getItem('hero-seen') === '1'; } catch { return false; } };
+const rememberIntro = () => { try { sessionStorage.setItem('hero-seen', '1'); } catch { /* nothing to do */ } };
+
 /**
  * The studio's argument in three seconds: the house as a line drawing ("Architecture, imagined."),
  * then the finished render is developed across it ("Spaces, designed.").
@@ -14,15 +18,14 @@ export function playHero() {
 
   gsap.to(q('[data-hero-media] img'), { yPercent: 9, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
-  const seen = sessionStorage.getItem('hero-seen') === '1';
-  if (seen || scrollY > innerHeight * 0.4) {
+  if (seenIntro() || scrollY > innerHeight * 0.4) {
     gsap.set(lines, { autoAlpha: 0 });
     gsap.fromTo(rows, { yPercent: 115, y: 0 }, { yPercent: 0, stagger: 0.1 });
     gsap.to(side, { autoAlpha: 1, delay: 0.3 });
     return;
   }
 
-  const tl = gsap.timeline({ paused: true, onComplete: () => { gsap.set(lines, { autoAlpha: 0 }); sessionStorage.setItem('hero-seen', '1'); } });
+  const tl = gsap.timeline({ paused: true, onComplete: () => { gsap.set(lines, { autoAlpha: 0 }); rememberIntro(); } });
   tl.fromTo(q('[data-hero-lines] img'), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'none' }, 0)
     .fromTo(rows[0]!, { yPercent: 115, y: 0 }, { yPercent: 0, duration: 1.1 }, 0.1)
     .to(side, { autoAlpha: 1, duration: 0.8 }, 0.7)

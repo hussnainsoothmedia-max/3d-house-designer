@@ -19,8 +19,9 @@ import gable from '~/assets/renders/gables-b.webp';
     <div class="elevation__sheet" data-elevation>
       <Image src={elevation} alt="Front elevation drawing of Long Water House" widths={[900, 1440, 2160, 2880]} sizes="(max-width: 48rem) 170vw, 88vw" format="webp" quality={82} />
       <ul class="levels" aria-label="Heights above ground">
-        <li style="--y: 18.9%"><span>+7.38 m</span></li>
-        <li style="--y: 48.2%"><span>+3.90 m</span></li>
+        <li style="--y: 19.8%"><span>+7.38 m</span></li>
+        <li style="--y: 57.5%"><span>+3.90 m</span></li>
+        <li style="--y: 100%"><span>±0.00</span></li>
       </ul>
     </div>
     <span class="elevation__ground" data-ground aria-hidden="true"></span>
@@ -45,8 +46,8 @@ import gable from '~/assets/renders/gables-b.webp';
   .intro__text { display: grid; gap: 1.25rem; max-width: 33rem; }
 
   .elevation { margin-top: clamp(3.5rem, 7vw, 7rem); }
-  .elevation__sheet { position: relative; width: 88%; margin-inline: auto; aspect-ratio: 2880 / 640; overflow: hidden; }
-  /* The sheet is cropped at ground level, so the drawing stands on the line below it. */
+  .elevation__sheet { position: relative; width: 88%; margin-inline: auto; aspect-ratio: 2880 / 737; overflow: hidden; }
+  /* The drawing is 80 px per meter with ground level at row 737, so cropping there stands it on the line below. */
   .elevation__sheet :global(img) { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
   .elevation__ground { display: block; height: 3px; background: var(--ink); transform-origin: 0 50%; }
   .levels { position: absolute; inset: 0; }

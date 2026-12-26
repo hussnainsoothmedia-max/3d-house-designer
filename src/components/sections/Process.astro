@@ -72,4 +72,15 @@ import { steps } from '~/data/process';
     :global(.motion) .step:not(:first-child) { background: none; }
   }
   @media (max-width: 40rem) { .rail__steps button { font-size: 0.8125rem; } }
+  /* Phones on their side: words left, house right. */
+  @media (max-height: 30rem) and (orientation: landscape) {
+    :global(.motion) .process__stage { min-height: 0; }
+    :global(.motion) .process__title { top: calc(var(--nav-h) + 0.75rem); font-size: 1rem; }
+    :global(.motion) .step__img { top: var(--nav-h); left: 44%; bottom: 4.25rem; }
+    :global(.motion) .step__img::after { display: none; }
+    :global(.motion) .step__text { right: 56%; bottom: 5rem; grid-template-columns: 1fr; gap: 0.35rem; padding-right: 0; }
+    .step__text h3 { font-size: 1.5rem; } .step__text p { font-size: 0.875rem; line-height: 1.4; }
+    .step__no { font-size: 1.1rem; }
+    :global(.motion) .rail { bottom: 0.5rem; }
+  }
 </style>

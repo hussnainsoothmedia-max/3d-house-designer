@@ -9,6 +9,7 @@ export function reveals() {
   $$('[data-split]').filter(below).forEach((el) => {
     SplitText.create(el, {
       type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'line',
+      aria: 'none', // whole lines stay readable text, so no aria-label is needed
       onSplit: (s) => gsap.from(s.lines, { yPercent: 110, duration: 1.1, stagger: 0.09, scrollTrigger: { trigger: el, start: 'top 86%', once: true } }),
     });
   });

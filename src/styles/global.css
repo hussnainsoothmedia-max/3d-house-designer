@@ -31,7 +31,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); background: var(--midnight); }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   font-family: var(--text);
   font-size: var(--fs-body);
@@ -51,6 +50,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; 
 p { text-wrap: pretty; }
 ::selection { background: var(--gold); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+section[tabindex='-1']:focus-visible { outline: none; }
 .on-paper :focus-visible { outline-color: var(--ink); }
 
 /* ------------------------------------------------------------------ layout */

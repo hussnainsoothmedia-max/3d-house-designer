@@ -10,4 +10,5 @@ if (has('[data-voices]')) import('./voices');
 if (has('[data-project]')) import('./clay');
 if (has('[data-compare]')) import('./compare');
 if (has('[data-inquiry]')) import('./inquiry');
-if (motionAllowed) import('./motion');
+// If the motion bundle cannot load, drop the class that holds its starting states and show the static layout.
+if (motionAllowed) import('./motion').catch(() => document.documentElement.classList.remove('motion'));
