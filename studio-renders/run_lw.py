@@ -4,7 +4,7 @@ from kit import *; import kit,skies,longwater as L
 v,li,w,h,spp,ex,out=sys.argv[1:8]; mode=sys.argv[8] if len(sys.argv)>8 else ''
 reset(); 
 {'dusk':lambda:skies.dusk(),'blue':lambda:skies.blue(),'day':lambda:skies.day(),'golden':lambda:skies.golden()}[li]()
-c=L.CAMS[v]; HAZE['d']*=.4 if v=='aerial' else 1; L.build(night=li in('dusk','blue'),interior=v=='interior'); L.landscape(near=v!='aerial' or True,cam=c['pos'])
+c=L.CAMS[v]; HAZE['d']*=.4 if v=='aerial' else 1; L.build(night=li in('dusk','blue'),interior=v=='interior',rail=(.006,.02) if (v,li)==('rear','dusk') else (.03,.10)); L.landscape(near=v!='aerial' or True,cam=c['pos'])
 cam=camera(**c)
 if v=='elev': cam.data.type='ORTHO'; cam.data.ortho_scale=36; cam.data.shift_y=0
 if v=='aerial': HAZE['d']=.0006

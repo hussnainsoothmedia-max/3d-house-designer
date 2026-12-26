@@ -1,7 +1,7 @@
 """Long Water House: the studio's lead concept. One model, every view."""
 from kit import *; import skies
 F=.18      # ground floor finish level
-def build(night=True,interior=False):
+def build(night=True,interior=False,rail=(.03,.10)):   # rail: reflection of the roof balustrade, straight on and at a grazing angle
     if interior:
         for k_ in KEL: KEL[k_]=tuple(v**.55 for v in KEL[k_])
         KEL[2700]=(1,.76,.52)
@@ -47,7 +47,7 @@ def build(night=True,interior=False):
     boxes('rdeck',[(11.3,-1.6+i*.15,3.9,20.9,-1.6+i*.15+.14,3.94) for i in range(73)],pbr('deckw','wall.oak',2.4,tint=(.78,.66,.55),sat=.7,val=.8,rough=.7,per=.15),.003)
     for a in((('x',11.25,21.1,-1.55)),(('x',11.25,21.1,9.4)),(('y',-1.55,9.4,21.1))):
         n=5; w=(a[2]-a[1])/n
-        for i in range(n): pane(a[0],a[1]+i*w+.02,a[1]+(i+1)*w-.02,a[3],3.9,4.95,glass('railglass',base=.03,edge=.10))
+        for i in range(n): pane(a[0],a[1]+i*w+.02,a[1]+(i+1)*w-.02,a[3],3.9,4.95,glass('railglass',base=rail[0],edge=rail[1]))
     furn('outdoor.table-set',15.5,2.5,3.94,15,1.0); furn('planter.box-long',19.6,7.6,3.94,90,1.0)
     # --- deck, pool
     P=(7.6,-8.4,20.6,-4.4); paving('deck',5.5,-9.6,22.4,.15,F,stone,1.2,.6,.008,.05,holes=(P,)); 

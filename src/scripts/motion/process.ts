@@ -1,11 +1,12 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $$ } from '../env';
+import { $$, loadAhead } from '../env';
 
 /** One camera, five states. Scrolling develops the house; CSS sticky holds the stage, so nothing jumps. */
 export function process() {
   const root = document.querySelector<HTMLElement>('[data-process]');
   if (!root) return;
+  loadAhead(root);
   const images = $$('[data-step-img]', root), texts = $$('[data-step-text]', root), buttons = $$<HTMLButtonElement>('[data-rail-btn]', root);
   const fill = root.querySelector('[data-rail-fill]');
   const n = images.length;
