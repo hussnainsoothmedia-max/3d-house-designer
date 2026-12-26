@@ -86,14 +86,14 @@ def pbr(name,fid=None,scale=2.0,tint=(1,1,1),sat=1.0,val=1.0,rough=None,rmul=1.0
 def emit(name,col,k):
     if name in MATS: return MATS[name]
     m,n=newmat(name); MATS[name]=finish(m,n,n('ShaderNodeEmission',{0:c4(col),1:k}).outputs[0]); return MATS[name]
-def glass(name='glass',tint=(.93,.955,.95),base=.07,rough=0.0,wav=.012):
+def glass(name='glass',tint=(.93,.955,.95),base=.07,rough=0.0,wav=.012,edge=1.0):   # edge: reflection at a grazing angle
     if name in MATS: return MATS[name]
     m,n=newmat(name)
     tc=n('ShaderNodeTexCoord').outputs['Object']
     w=n('ShaderNodeTexNoise',{'Vector':tc,'Scale':.7,'Detail':1}).outputs[0]
     b=n('ShaderNodeBump',{'Strength':wav*4,'Distance':.1,'Height':w}).outputs[0]
     f=n('ShaderNodeLayerWeight',{0:.5}).outputs['Facing']
-    f=n.math('ADD',base,n.math('MULTIPLY',n.math('POWER',f,5.0),1-base),True)
+    f=n.math('ADD',base,n.math('MULTIPLY',n.math('POWER',f,5.0),edge-base),True)
     lp=n('ShaderNodeLightPath'); sh=n.math('MAXIMUM',lp.outputs['Is Shadow Ray'],lp.outputs['Is Diffuse Ray'])
     f=n.math('MULTIPLY',f,n.math('SUBTRACT',1.0,sh))
     g=n('ShaderNodeBsdfAnisotropic',{0:(1,1,1,1),1:rough,'Normal':b}).outputs[0]
@@ -451,7 +451,7 @@ def camera(pos,tgt,lens=28,shift=(0,0),level=True,name='cam'):
 def setup(w,h,spp=96,exposure=0.0,look='AgX - Medium High Contrast',clamp=8,bounces=10):
     s=bpy.context.scene; s.render.engine='CYCLES'; cy=s.cycles; cy.device='CPU'; cy.samples=spp; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03
     cy.use_denoising=True; cy.denoising_input_passes='RGB_ALBEDO_NORMAL'; cy.denoising_prefilter='ACCURATE'
-    cy.max_bounces=bounces; cy.diffuse_bounces=4; cy.glossy_bounces=5; cy.transmission_bounces=6; cy.transparent_max_bounces=24; cy.sample_clamp_indirect=clamp; cy.caustics_reflective=False; cy.caustics_refractive=False
+    cy.max_bounces=bounces; cy.diffuse_bounces=4; cy.glossy_bounces=5; cy.transmission_bounces=6; cy.transparent_max_bounces=96; cy.sample_clamp_indirect=clamp; cy.caustics_reflective=False; cy.caustics_refractive=False
     s.render.resolution_x=w; s.render.resolution_y=h; s.render.resolution_percentage=100; s.render.use_persistent_data=True; s.render.threads_mode='AUTO'
     s.view_settings.view_transform='AgX'
     for lk in(look,'AgX - Medium High Contrast','None'):

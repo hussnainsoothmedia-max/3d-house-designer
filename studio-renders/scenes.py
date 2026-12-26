@@ -6,12 +6,12 @@ def court():
     random.seed(3); soften(.55); skies.golden(az=-52,el=17,s=9.5,cover=.45,k=.9)
     br=pbr('brick','wall.brick-white',2.1,tint=(1.18,1.02,.88),sat=.75,val=1.0,rough=.85,bump=.6,vary=.12); wd=pbr('fascia','wall.walnut',2.0,tint=(.9,.68,.5),val=.9,rough=.5,per=.1); sf=pbr('soffit','wall.oak',2.4,tint=(1,.78,.55),val=.95,rough=.5,per=.12)
     st=pbr('stone','wall.plaster-white',2.6,tint=(1.2,1.12,1.0),sat=.35,rough=.65,bump=.12,per=.08); dk=metal(); gv=gravelmat('gravel','#b9ad9a','#857a69',60); wht=plaster('wht','#efe9de'); F=.12
-    lw,gm=G(); ground('far',-160,-160,160,160,-.06,lw); ground('court',-6,-16,13,8,0,gv)
+    lw,gm=G(); ground('far',-4000,-4000,4000,4000,-.06,lw); ground('court',-6,-16,13,8,0,gv)
     # back wing (glazed) x -13..14, y 8..14.5
     box('b_fl',(-13,8,0,14,14.5,F),st,0); wall('b_back','x',-13,14,14.2,14.55,0,3.3,br); wall('b_l','x',-13,-5.4,7.9,8.25,0,3.3,br); wall('b_r','x',9.2,14,7.9,8.25,0,3.3,br,[(10.6,11.3,F,2.7)]); wall('b_re','y',8.25,14.2,13.65,14,0,3.3,br)
     glaze('x',-5.4,9.2,8.12,F,3.0,8); box('b_hd',(-5.4,7.95,3.0,9.2,8.25,3.3),dk); glaze('x',10.6,11.3,8.1,F,2.7,1)
     # left wing x -13..-6, y -13..8
-    wall('l_r','y',-13,7.9,-6.35,-6,0,3.3,br,[(-9.5,-4.2,F,3.0),(-1.6,-.9,.9,2.7),(1.2,6.4,F,3.0)]); glaze('y',-9.5,-4.2,-6.18,F,3.0,3); glaze('y',1.2,6.4,-6.18,F,3.0,3); glaze('y',-1.6,-.9,-6.18,.9,2.7,1); wall('l_f','x',-13,-6,-13,-12.65,0,3.3,br); wall('l_l','y',-13,14.5,-13,-12.65,0,3.3,br); box('l_fl',(-12.7,-12.7,0,-6.1,8,F),st,0)
+    wall('l_r','y',-13,7.9,-6.35,-6,0,3.3,br,[(-9.5,-4.2,F,3.0),(-1.6,-.9,.9,2.7),(1.2,6.4,F,3.0)]); glaze('y',-9.5,-4.2,-6.18,F,3.0,3); glaze('y',1.2,6.4,-6.18,F,3.0,3); glaze('y',-1.6,-.9,-6.18,.9,2.7,1); wall('l_f','x',-12.65,-6.35,-13,-12.65,0,3.3,br); wall('l_l','y',-13,14.5,-13,-12.65,0,3.3,br); box('l_fl',(-12.7,-12.7,0,-6.1,8,F),st,0)
     # roofs with deep eaves
     boxes('roof',[(-14,6.4,3.3,15,15.5,3.62),(-14,-14,3.3,-4.6,6.4,3.62)],wd,.015); boxes('cop',[(-14.03,6.37,3.62,15.03,15.53,3.68),(-14.03,-14.03,3.62,-4.57,6.4,3.68)],dk,.004)
     boxes('sf',[(-4.6+i*.14,6.45,3.27,-4.6+i*.14+.13,7.95,3.3) for i in range(139)]+[(-6.0,-13.9+i*.14,3.27,-4.65,-13.9+i*.14+.13,3.3) for i in range(145)],sf,.002); box('ceil',(-5.4,8.2,3.0,9.2,14.2,3.05),wht,0)
@@ -29,7 +29,7 @@ def court():
     # planting
     orn=tuft('orn',grassmat('oblade',(.20,.17,.07),(.32,.25,.12)),130,.12,(.5,1.05),.004,1.1,5); b=ground('bed',9.0,-15.5,12.3,4.6,.01,gravelmat('mulch','#6a5a48','#3a3025',40)); scatter(b,orn,1.6,.7,1.2); b2=ground('bed2',-2.4,-9.8,5.2,-4.4,.012,gravelmat('mulch2','#8d7d68','#5d503f',40)); lav=tuft('lav',grassmat('lblade',(.12,.15,.08),(.20,.19,.14)),110,.13,(.2,.4),.005,.7,3); scatter(b2,lav,2.6,.6,1.3,mask=.6)
     tree('oak_a',1.6,-.0,0,6.8,rot=.6,tint=(.85,.95,.55)); tree('bush_a',-3.6,3.6,0,.9,tint=(.6,.75,.45)); tree('ash_a',11.2,-1.0,0,5.2,rot=2,tint=(.8,.9,.5)); tree('bush_c',4.6,-6.4,0,.8); tree('bush_a',-1.6,-8.6,0,.8,tint=(.6,.75,.45))
-    forest(110,0,20,34,95,[('oak_b',(.7,.8,.45)),('ash_b',(.75,.85,.5)),('aspen_b',(.9,.9,.5))],(9,15),cam=(0,-20),clear=42)
+    forest(110,0,20,34,95,[('oak_b',(.7,.8,.45)),('ash_b',(.75,.85,.5)),('aspen_b',(.9,.9,.5))],(9,15),cam=(0,-20),clear=42); forest(46,-25,-205,0,85,[('oak_b',(.7,.8,.45)),('ash_b',(.75,.85,.5))],(8,13),seed=17)
     # interior
     sofa(-2.0,12.2,F,0,2.8); furn('table.coffee-round',-2.0,10.7,F); furn('plant.floor-tall',-4.6,13.2,F,0,1.3); box('dt',(4.2,10.6,F+.7,7.4,11.6,F+.76),sf); boxes('dl',[(4.5,10.8,F,4.6,11.4,F+.7),(7.0,10.8,F,7.1,11.4,F+.7)],dk)
     for x in(4.9,5.8,6.7): furn('chair.dining',x,10.3,F,180); furn('chair.dining',x,11.9,F,0)
@@ -46,7 +46,7 @@ def salt():
     # volumes
     wall('A_f','x',-9,3,0,.5,0,4.2,w,[(-6.2,-1.2,F,3.0)],.02); wall('A_l','y',.5,10,-9,-8.5,0,4.2,w,bevel=.02); wall('A_r','y',.5,10,2.5,3,0,4.2,w,bevel=.02); wall('A_b','x',-9,3,9.5,10,0,4.2,w); box('A_t',(-8.6,.4,3.9,2.6,9.6,4.0),w,0)
     wall('B_f','x',-3.4,9.2,2.6,3.1,4.0,8.2,w,[(4.6,7.8,4.6,7.5)],.02); wall('B_r','y',3.1,11,8.7,9.2,4.0,8.2,w,[(5,6,4.9,7.4)],.02); wall('B_l','y',3.1,11,-3.4,-2.9,4,8.2,w,bevel=.02); wall('B_b','x',-3.4,9.2,10.6,11,4,8.2,w); boxes('B_t',[(-3,3,7.9,8.8,10.8,8.0),(-3.2,2.8,3.95,9.0,10.9,4.05)],w,0)
-    box('fin',(8.7,-6,0,9.2,2.6,4.0),w,.02); wall('C_r','y',2.6,11,8.7,9.2,0,4,w,[(4,9,F,3.0)],.02); box('fl',(-8.6,.1,0,9,10.6,F),st,0)
+    box('fin',(8.7,-6,0,9.2,2.6,4.0),w,.02); wall('C_r','y',2.6,11,8.7,9.2,0,4,w,[(4,9,F,3.0)],.02); boxes('fl',[(-8.6,.5,0,3,10.6,F),(3,.1,0,9,10.6,F)],st,0); box('fl_l',(-6.2,.004,F-.01,-1.2,2.3,F+.02),st,0)
     # recessed loggia in A
     box('A_in',(-6.2,2.2,F,-1.2,2.3,3.0),wd,0); battens('A_bt','x',-6.2,-3.75,2.12,2.2,F,3.0,wd,.1,.012); glaze('x',-3.7,-1.2,2.1,F,3.0,2); boxes('A_side',[(-6.25,.5,F,-6.2,2.3,3.0),(-1.2,.5,F,-1.15,2.3,3.0)],w,0); box('A_c',(-6.2,.4,3.0,-1.2,2.3,3.05),wd,0)
     glaze('x',4.6,7.8,2.95,4.6,7.5,2); box('B_rm',(3.4,6.5,4.05,8.7,6.6,7.9),w,0); glaze('x',3,8.7,4.2,F,3.9,3); box('pe',(3,2.6,3.9,8.7,4.2,4.0),wd,0); glaze('y',4,9,8.95,F,3.0,3)
@@ -127,7 +127,7 @@ def room():
     random.seed(4); soften(.6); skies.day(az=150,el=33,s=9,cover=.55,k=1.5,haze=.002)
     conc=concrete('concrete',tint=(.95,.93,.90),val=1.0,scale=3.4); oak=pbr('oakfloor','floor.oak',2.6,tint=(1.15,1.0,.84),sat=.75,val=1.05,rough=.40,bump=.1); ow=pbr('oakwall','wall.oak',2.6,tint=(1.08,.90,.70),sat=.95,val=1.0,rough=.45,per=.07); wht=plaster('wht','#efeae0'); dk=metal(); st=pbr('stone','wall.plaster-white',2.6,tint=(1.3,1.24,1.14),sat=.3,rough=.6)
     W,Lh,H=7.4,13.0,5.6   # room x 0..W, y 0..Lh ; glazing on x=0 (left), camera looks +y
-    box('fl',(0,-1,-.1,W,Lh,0),oak,0); wall('back','x',0,W,Lh,Lh+.3,0,H,conc,[(5.2,6.6,0,2.6)]); wall('right','y',-1,Lh,W,W+.3,0,H,wht,[(8.6,12.6,3.05,H)]); wall('front','x',0,W,-1.3,-1,0,H,wht)
+    box('fl',(0,-1,-.1,W,Lh,0),oak,0); wall('back','x',0,W+.3,Lh,Lh+.3,0,H,conc,[(5.2,6.6,0,2.6)]); glaze('x',5.2,6.6,Lh+.15,0,2.6,1); wall('right','y',-1,Lh,W,W+.3,0,H,wht,[(8.6,12.6,3.05,H)]); wall('front','x',0,W,-1.3,-1,0,H,wht)
     glaze('y',.4,Lh-.5,-.05,0,H-.35,9,.05,.12,rails=(2.9,)); boxes('lp',[(-.3,-1,0,0,.4,H),(-.3,Lh-.5,0,0,Lh,H),(-.3,-1,H-.35,0,Lh,H)],conc,.006)
     box('ceil',(0,-1,H,W,Lh,H+.1),wht,0); boxes('beams',[(0,.6+i*1.25,H-.42,W,.6+i*1.25+.12,H) for i in range(10)],ow,.008); solid('rf',[(-.6,-1.5,H+.1),(W+.4,-1.5,H+.1),(W+.4,Lh+.5,H+.1),(-.6,Lh+.5,H+.1)],(0,0,.3),conc,0)
     # concrete chimney breast w/ fire
@@ -136,7 +136,7 @@ def room():
     # oak wall + shelves + gallery on right
     boxes('op',[(W-.05,-.98+i*.40,0,W-.0,-.98+i*.40+.392,2.75) for i in range(24)],ow,.003); boxes('gal',[(W-1.5,8.2,2.78,W,Lh,3.0)],conc,.01); 
     for i in range(4): pane('y',8.2+i*1.2+.02,8.2+(i+1)*1.2-.02,W-1.46,3.0,4.0,glass())
-    boxes('hr2',[(W-1.49,8.2,4.0,W-1.43,Lh,4.04)],dk); box('gb',(W+.3,8.6,3.0,W+2.0,12.6,3.05),oak,0); wall('gbw','y',8.4,12.8,W+2.0,W+2.1,3,H,ow); box('gbc',(W,8.4,H,W+2.1,12.8,H+.1),wht,0); boxes('bk',[(W+1.6,8.7+i*.95,3.05,W+2.0,8.7+i*.95+.05,5.2) for i in range(5)]+[(W+1.6,8.7,3.5+j*.5,W+2.0,12.55,3.54+j*.5) for j in range(4)],ow,.003)
+    pane('x',W-1.44,W-.02,8.24,3.0,4.0,glass()); boxes('hr2',[(W-1.49,8.2,4.0,W-1.43,Lh,4.04),(W-1.49,8.2,4.0,W,8.26,4.04)]+[(W-1.475,y-.015,3.0,W-1.445,y+.015,4.0) for y in(8.225,9.4,10.6,11.8)]+[(W-.04,8.215,3.0,W-.01,8.245,4.0),(W-1.49,8.2,3.0,W-1.43,Lh,3.03)],dk); box('gb',(W+.3,8.6,3.0,W+2.0,12.6,3.05),oak,0); wall('gbw','y',8.4,12.8,W+2.0,W+2.1,3,H,ow); box('gbc',(W,8.4,H,W+2.1,12.8,H+.1),wht,0); boxes('bk',[(W+1.6,8.7+i*.95,3.05,W+2.0,8.7+i*.95+.05,5.2) for i in range(5)]+[(W+1.6,8.7,3.5+j*.5,W+2.0,12.55,3.54+j*.5) for j in range(4)],ow,.003)
     rb=random.Random(2)
     for j in range(3):
         y=8.8
@@ -150,12 +150,17 @@ def room():
     box('dt',(3.0,1.0,.72,4.1,3.9,.77),ow,.008); boxes('dl',[(3.2,1.3,0,3.9,1.36,.72),(3.2,3.5,0,3.9,3.56,.72)],dk)
     for y in(1.6,2.45,3.3): furn('chair.dining',2.75,y,0,90); furn('chair.dining',4.35,y,0,-90)
     for y in(1.6,2.45,3.3): furn('light.pendant-modern',3.55,y,1.62,0,.6); point(3.55,y,1.7,7); cyl('cord',3.55,y,2.2,H-.02,.006,dk,8)
-    furn('plant.floor-tall',.75,11.0,0,40,1.7); furn('plant.floor-02',6.9,4.6,0,0,1.2); furn('art.frame-landscape',W-.06,6.6,1.35,-90,1.5) ; furn('cabinet.wood-modern',W-.35,2.4,0,-90,1.0); furn('decor.vase-tall',W-.35,1.9,.8,0,1.0)
+    furn('plant.floor-tall',.75,11.0,0,40,1.7); furn('plant.floor-02',6.9,4.6,0,0,1.2); furn('art.frame-landscape',W-.06,6.6,1.35,90,1.5)
+    # a small print of a house in the frame
+    X=W-.064; box('art',(X,6.10,1.41,X+.008,7.10,2.04),pbr('paper',color=(.80,.77,.70),rough=.9),0); ink=pbr('ink',color=(.018,.028,.040),rough=.9)
+    boxes('art1',[(X-.002,6.22,1.592,X,6.98,1.597),(X-.002,6.30,1.597,X,6.76,1.695)],ink,0); box('art2',(X-.002,6.54,1.695,X,6.93,1.79),pbr('ink2',color=(.13,.16,.19),rough=.9),0); box('art3',(X-.004,6.38,1.605,X-.002,6.52,1.68),pbr('ink3',color=(.62,.36,.07),rough=.9),0)
+    furn('cabinet.wood-modern',W-.35,2.4,0,-90,1.0); furn('decor.vase-tall',W-.35,1.9,.8,0,1.0)
     for y in(.9,4.4): drape(y,y+.9,.18,0.02,H-.4,axis='y')
     for y in(9,11.5): downlight(W-.8,y,2.77,10)
     area(3.7,6,H-.5,5,8,60,4000); area(W+1.1,10.6,H-.1,1.4,3.5,45,3500)
-    lw,gm=G(); g=ground('gr',-60,-60,-.4,80,-.12,lw); g2=ground('gn',-9,-4,-.4,18,-.1,lw); scatter(g2,tuft('lawnT',gm,46,.13,(.035,.075),.0032,.6),60); orn=tuft('orn',grassmat('oblade',(.20,.18,.08),(.32,.26,.13)),130,.12,(.5,1.05),.004,1.1,5); scatter(ground('b',-2.6,-2,-.6,16,-.05,lw),orn,1.6)
-    tree('aspen_a',-4.5,4.5,-.1,7.5,rot=1,tint=(.8,.95,.55)); tree('aspen_a',-6.2,8.5,-.1,8.5,rot=3,tint=(.8,.95,.55)); tree('aspen_c',-3.6,11.5,-.1,6,rot=2,tint=(.8,.95,.55)); forest(60,-45,8,8,34,[('oak_b',(.6,.75,.42)),('ash_b',(.65,.8,.45))],(9,14))
+    lw,gm=G(); g=ground('gr',-260,-160,-.4,260,-.12,lw); ground('gr3',-.4,Lh+.45,200,260,-.12,lw); scatter(ground('gn3',-.4,Lh+.45,16,30,-.1,lw),tuft('lawnT3',gm,46,.13,(.035,.075),.0032,.6),60); g2=ground('gn',-9,-4,-.4,18,-.1,lw); scatter(g2,tuft('lawnT',gm,46,.13,(.035,.075),.0032,.6),60); orn=tuft('orn',grassmat('oblade',(.20,.18,.08),(.32,.26,.13)),130,.12,(.5,1.05),.004,1.1,5); scatter(ground('b',-2.6,-2,-.6,16,-.05,lw),orn,1.6)
+    tree('aspen_a',-4.5,4.5,-.1,7.5,rot=1,tint=(.8,.95,.55)); tree('aspen_a',-6.2,8.5,-.1,8.5,rot=3,tint=(.8,.95,.55)); tree('aspen_c',-3.6,11.5,-.1,6,rot=2,tint=(.8,.95,.55)); forest(60,-45,8,8,34,[('oak_b',(.6,.75,.42)),('ash_b',(.65,.8,.45))],(9,14)); far=[('oak_b',(.55,.7,.42)),('ash_b',(.6,.75,.45))]
+    tree('aspen_c',8.6,25,-.1,6.5,rot=.7,tint=(.8,.95,.55)); forest(70,20,75,6,45,far,(9,14),seed=9); forest(110,-95,30,6,60,far,(10,15),seed=14)   # what the garden door and the far windows look out on
     return dict(main=dict(pos=(4.35,-.7,1.5),tgt=(3.55,12,1.95),lens=19.5),b=dict(pos=(6.9,11.6,1.55),tgt=(1.2,4.5,1.75),lens=22),d=dict(pos=(1.0,4.6,1.45),tgt=(6.6,10.2,1.95),lens=24))
 def pavilion():
     """Still Pavilion: a single thin roof over water, blue hour."""

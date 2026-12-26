@@ -11,7 +11,7 @@ def build(night=True,interior=False):
     stone=pbr('stone','wall.plaster-white',2.6,tint=(1.18,1.12,1.02),sat=.35,val=1.0,rough=.62,bump=.12,per=.07,vary=.1); dk=metal(); wht=plaster('ceil','#eeeae2')
     oak=pbr('oakfloor','floor.oak',2.4,tint=(1.05,.9,.75),sat=.85,val=1.0,rough=.42,bump=.1); oakw=pbr('oakwall','wall.oak',2.6,tint=(1.0,.84,.66),sat=1,val=.95,rough=.45,bump=.1,per=.06)
     # --- base + floors
-    box('plinth',(-3,.4,0,19.6,9,F-.02),conc); box('fl',(3.5,.2,F-.02,19.5,8.9,F),oak,0)
+    boxes('plinth',[(3.5,.4,0,19.6,9,F-.02),(-2.9,.5,0,3.5,8.9,F-.02)],conc); boxes('fl',[(6.0,.2,F-.02,19.5,8.9,F),(3.5,2.6,F-.02,6.0,8.9,F)],oak,0)   # no two faces may share a plane: they render black
     # garage block (board-formed)
     wall('g_front','x',-3,3.5,.4,.75,F-.45,3.55,conc,[(1.9,2.3,F+.0,3.2)]); wall('g_left','y',.75,8.65,-3,-2.65,0,3.55,conc,[(1.6,7.4,0.02,2.75)])
     battens('g_door','y',1.6,7.4,-2.93,-2.86,.03,2.75,timber,.09,.012); wall('g_back','x',-3,3.5,8.65,9,0,3.55,conc,[(-1.4,-.2,F,2.9)]); wall('g_right','y',.75,8.65,3.15,3.5,0,3.55,conc)
@@ -47,7 +47,7 @@ def build(night=True,interior=False):
     boxes('rdeck',[(11.3,-1.6+i*.15,3.9,20.9,-1.6+i*.15+.14,3.94) for i in range(73)],pbr('deckw','wall.oak',2.4,tint=(.78,.66,.55),sat=.7,val=.8,rough=.7,per=.15),.003)
     for a in((('x',11.25,21.1,-1.55)),(('x',11.25,21.1,9.4)),(('y',-1.55,9.4,21.1))):
         n=5; w=(a[2]-a[1])/n
-        for i in range(n): pane(a[0],a[1]+i*w+.02,a[1]+(i+1)*w-.02,a[3],3.9,4.95,glass())
+        for i in range(n): pane(a[0],a[1]+i*w+.02,a[1]+(i+1)*w-.02,a[3],3.9,4.95,glass('railglass',base=.03,edge=.10))
     furn('outdoor.table-set',15.5,2.5,3.94,15,1.0); furn('planter.box-long',19.6,7.6,3.94,90,1.0)
     # --- deck, pool
     P=(7.6,-8.4,20.6,-4.4); paving('deck',5.5,-9.6,22.4,.15,F,stone,1.2,.6,.008,.05,holes=(P,)); 
