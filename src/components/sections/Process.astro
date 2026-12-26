@@ -1,0 +1,75 @@
+---
+import Img from '~/components/Img.astro';
+import { steps } from '~/data/process';
+---
+{/* Five states of one house, one fixed camera. Without motion it reads as a plain illustrated list. */}
+<section class="process" id="process" data-section="process" data-process style={`--n:${steps.length}`}>
+  <div class="process__stage" data-process-stage>
+    <h2 class="process__title" data-process-title>From an empty plot to a lit house</h2>
+    <ol class="steps">
+      {steps.map((step, i) => (
+        <li class="step" data-step={i}>
+          <div class="step__img" data-step-img><Img src={step.image} alt={step.alt} sizes="100vw" widths={[768, 1080, 1440, 1920, 2560]} /></div>
+          <div class="step__text wrap" data-step-text>
+            <span class="step__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h2">{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="rail wrap" data-rail>
+      <span class="rail__line" aria-hidden="true"><i data-rail-fill></i></span>
+      <div class="rail__steps">
+        {steps.map((step, i) => <button type="button" data-rail-btn={i} aria-label={`Go to step ${i + 1}, ${step.title}`}>{step.short}</button>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process { background: var(--midnight); }
+  .process__title { padding: var(--section) var(--gutter) 2.5rem; font-size: var(--fs-h3); letter-spacing: -0.015em; }
+  .step { padding-bottom: 4rem; }
+  .step__img { aspect-ratio: 16 / 9; }
+  .step__img :global(picture), .step__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .step__text { display: grid; gap: 0.75rem; padding-top: 1.5rem; }
+  .step__no { font-family: var(--display); font-size: var(--fs-h3); line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .step__text h3 { font-size: clamp(2rem, 3.9vw, 4rem); }
+  .step__text p { max-width: 31rem; }
+  .rail { display: none; }
+
+  /* Live version: the stage sticks while the house develops. */
+  :global(.motion) .process { height: calc(var(--n) * 95vh + 60vh); }
+  :global(.motion) .process__stage { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; isolation: isolate; }
+  :global(.motion) .process__title { position: absolute; z-index: 6; top: calc(var(--nav-h) + 1.25rem); left: 0; padding: 0 var(--gutter); }
+  /* Keeps the title readable once the sky turns blue. */
+  :global(.motion) .process__stage::before { content: ''; position: absolute; inset: 0 0 auto; z-index: 5; height: 36%; background: linear-gradient(to bottom, rgb(16 24 32 / 0.78) 45%, transparent); }
+  :global(.motion) .step { position: absolute; inset: 0; padding: 0; }
+  :global(.motion) .step__img { position: absolute; inset: 0; aspect-ratio: auto; }
+  :global(.motion) .step__img :global(img) { object-position: 60% 22%; }
+  :global(.motion) .step__img::after { content: ''; position: absolute; inset: 42% 0 0; background: linear-gradient(to top, rgb(16 24 32 / 0.95) 22%, rgb(16 24 32 / 0.62) 55%, transparent); }
+  :global(.motion) .step__text { position: absolute; left: 0; right: 0; bottom: 7.5rem; z-index: 2; display: grid; grid-template-columns: auto 1fr minmax(18rem, 31rem); align-items: end; gap: 0 1.75rem; padding-top: 0; }
+  :global(.motion) .step__no { align-self: start; padding-top: 0.35em; }
+  :global(.motion) .step:not(:first-child) .step__img { clip-path: inset(0 0 0 100%); }
+  :global(.motion) .step:not(:first-child) .step__text { visibility: hidden; opacity: 0; }
+
+  :global(.motion) .rail { position: absolute; inset: auto 0 1.5rem; z-index: 6; display: block; }
+  .rail__line { display: block; height: 2px; background: rgb(245 243 239 / 0.24); }
+  .rail__line i { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; }
+  .rail__steps { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+  .rail__steps button { min-height: 2.75rem; padding-top: 0.5rem; text-align: left; font-size: var(--fs-small); color: var(--grey); transition: color 0.3s; }
+  .rail__steps button:hover, .rail__steps button[aria-current] { color: var(--white); }
+
+  @media (max-width: 60rem) {
+    :global(.motion) .step__text { grid-template-columns: 1fr; gap: 0.6rem; bottom: 5.75rem; }
+    :global(.motion) .step__no { padding: 0; }
+    :global(.motion) .process__stage::before { display: none; }
+    :global(.motion) .step__img { top: calc(var(--nav-h) + 4.25rem); bottom: 38%; }
+    :global(.motion) .step__img :global(img) { object-position: 58% 30%; }
+    :global(.motion) .step__img::after { inset: 60% 0 0; background: linear-gradient(to top, var(--midnight), transparent); }
+    :global(.motion) .step { background: var(--midnight); }
+    :global(.motion) .step:not(:first-child) { background: none; }
+  }
+  @media (max-width: 40rem) { .rail__steps button { font-size: 0.8125rem; } }
+</style>

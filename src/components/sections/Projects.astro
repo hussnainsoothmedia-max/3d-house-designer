@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectFigure from '~/components/ProjectFigure.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+/** Each slot has its own proportion and position. The sequence, not the card, is the design. */
+const slots = [
+  { cls: 'p-lead', sizes: '(max-width: 48rem) 100vw, 95vw' },
+  { cls: 'p-wide', sizes: '(max-width: 48rem) 100vw, 55vw' },
+  { cls: 'p-tall', sizes: '(max-width: 48rem) 100vw, 60vw' },
+  { cls: 'p-pano', sizes: '100vw' },
+  { cls: 'p-tall-l', sizes: '(max-width: 48rem) 100vw, 60vw' },
+  { cls: 'p-wide-r', sizes: '(max-width: 48rem) 100vw, 55vw' },
+];
+---
+<section class="projects section" id="projects" data-section="projects">
+  <header class="wrap projects__head">
+    <h2 class="h2" data-split>Five houses and one room.</h2>
+    <p class="muted" data-fade>Our featured projects are concept studies, designed and rendered by the studio from scratch. <span class="hint">Move across an image to see the clay model underneath.</span></p>
+  </header>
+  <ol class="grid">
+    {projects.map((project, i) => {
+      const slot = slots[i % slots.length]!;
+      return <li class={slot.cls}><ProjectFigure project={project} sizes={slot.sizes} /></li>;
+    })}
+  </ol>
+</section>
+
+<style>
+  .projects__head { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem var(--gap); align-items: end; margin-bottom: clamp(3rem, 5.5vw, 5.5rem); }
+  .projects__head p { max-width: 30rem; }
+  .grid { display: grid; /* gutter, twelve columns, gutter: items choose between the content edge and the screen edge */
+    grid-template-columns: calc(var(--gutter) - var(--gap)) repeat(12, minmax(0, 1fr)) calc(var(--gutter) - var(--gap)); column-gap: var(--gap); row-gap: clamp(4rem, 8vw, 8.5rem); }
+  .p-lead { grid-column: 2 / -1; --ratio: 2 / 1; --cap-end: var(--gutter); }
+  .p-wide { grid-column: 2 / span 7; --ratio: 4 / 3; }
+  .p-tall { grid-column: 10 / span 4; margin-top: clamp(4rem, 14vw, 14rem); --ratio: 3 / 4; }
+  .p-pano { grid-column: 1 / -1; --ratio: 21 / 9; --cap: var(--gutter); }
+  .p-tall-l { grid-column: 3 / span 4; --ratio: 3 / 4; }
+  .p-wide-r { grid-column: 7 / span 7; align-self: end; --ratio: 3 / 2; }
+  @media (hover: none) { .hint { display: none; } }
+  @media (max-width: 60rem) { .projects__head { grid-template-columns: 1fr; } }
+  @media (max-width: 48rem) {
+    .grid { display: block; }
+    .grid > li { margin: 0; --cap: var(--gutter); }
+    .grid > li + li { margin-top: 3.5rem; }
+    .p-lead, .p-pano { --ratio: 5 / 4; }
+    .p-wide { margin-right: var(--gutter) !important; }
+    .p-tall { margin-left: 22% !important; --cap: 0rem !important; padding-right: var(--gutter) !important; }
+    .p-tall-l { margin-right: 22% !important; }
+    .p-wide-r { margin-left: var(--gutter) !important; --cap: 0rem !important; }
+  }
+</style>

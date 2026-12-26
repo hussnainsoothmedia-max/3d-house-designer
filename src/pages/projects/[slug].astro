@@ -1,0 +1,133 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { ArrowLeft, ArrowRight, MoveHorizontal } from '@lucide/astro';
+import Base from '~/layouts/Base.astro';
+import Img from '~/components/Img.astro';
+import { cta, site } from '~/config/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length]! } }));
+}
+interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> }
+const { project, next } = Astro.props;
+const { data, id } = project;
+const { Content } = await render(project);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const facts = [['Category', data.category], ['Style', data.style], ['Setting', data.setting], ['Year', String(data.year)], ['Status', data.status]];
+const schema = [
+  { '@type': 'VisualArtwork', name: data.title, description: data.summary, url, dateCreated: String(data.year), artform: '3D architectural visualization', genre: data.style, creator: { '@id': new URL('/#studio', Astro.site).href } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: site.name, item: Astro.site?.href },
+    { '@type': 'ListItem', position: 2, name: data.title, item: url },
+  ] },
+];
+---
+<Base title={`${data.title}, ${data.category.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}`} description={data.summary} image={data.cover} imageAlt={data.coverAlt} schema={schema}>
+  <article>
+    <header class="cover">
+      <div class="cover__img"><Img src={data.cover} alt={data.coverAlt} sizes="max(100vw, 160vh)" focus={data.focus} eager name={`cover-${id}`} /></div>
+      <div class="wrap cover__body">
+        <h1>{data.title}</h1>
+        <p class="lede">{data.summary}</p>
+      </div>
+    </header>
+
+    <div class="wrap about">
+      <dl class="facts">{facts.map(([k, v]) => <div><dt class="muted">{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div class="prose lede"><Content /></div>
+    </div>
+
+    <section class="wrap compare-wrap" aria-labelledby="compare-title">
+      <div class="compare-head">
+        <h2 class="h3" id="compare-title">The model and the render</h2>
+        <p class="muted"><MoveHorizontal size={18} aria-hidden="true" />Drag to compare. Same model, same camera.</p>
+      </div>
+      <div class="frame compare" data-compare>
+        <Img src={data.cover} alt={`${data.title}, finished render`} sizes="92vw" />
+        <div class="compare__top"><Img src={data.model} alt={`${data.title}, clay model from the same camera`} sizes="92vw" /></div>
+        <span class="compare__bar" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Share of the clay model shown, in percent" />
+      </div>
+    </section>
+
+    <section class="gallery wrap" aria-label="More views">
+      {data.gallery.map((g) => (
+        <figure>
+          <div class="frame" data-mask><Img src={g.src} alt={g.alt} sizes="(max-width: 60rem) 92vw, 75vw" /></div>
+          <figcaption class="muted">{g.caption}</figcaption>
+        </figure>
+      ))}
+    </section>
+
+    <section class="on-paper materials">
+      <div class="wrap materials__in">
+        <h2 class="h2" data-split>Materials</h2>
+        <dl>{data.materials.map((m) => <div><dt class="h3">{m.name}</dt><dd class="muted">{m.use}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="wrap ask">
+      <p class="h3">Planning a house of your own?</p>
+      <a class="btn btn--gold" href={cta.href}>{cta.label}<ArrowRight size={18} aria-hidden="true" /></a>
+    </section>
+  </article>
+
+  <nav class="next" aria-label="More projects">
+    <a class="next__link" href={`/projects/${next.id}/`}>
+      <div class="next__img"><Img src={next.data.cover} alt="" sizes="100vw" focus={next.data.focus} /></div>
+      <span class="wrap next__body"><span>Next project</span><strong>{next.data.title}</strong></span>
+    </a>
+    <a class="link wrap next__all" href="/#projects"><ArrowLeft size={18} aria-hidden="true" />All projects</a>
+  </nav>
+</Base>
+
+<style>
+  .cover { position: relative; display: flex; align-items: flex-end; min-height: max(34rem, 92svh); isolation: isolate; }
+  .cover__img { position: absolute; inset: 0; z-index: -1; }
+  .cover__img :global(picture), .cover__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .cover__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 24 32 / 0.92), rgb(16 24 32 / 0.45) 34%, transparent 62%), linear-gradient(to bottom, rgb(16 24 32 / 0.5), transparent 9rem); }
+  .cover__body { display: grid; grid-template-columns: 1fr minmax(18rem, 27rem); gap: 1.5rem clamp(2rem, 5vw, 6rem); align-items: end; width: 100%; padding-block: 14rem clamp(2.25rem, 5vh, 3.5rem); }
+  h1 { font-size: clamp(2.75rem, 7.4vw, 8rem); line-height: 0.95; letter-spacing: -0.04em; }
+
+  .about { display: grid; grid-template-columns: 4fr 8fr; gap: 3rem var(--gap); padding-block: var(--section); }
+  .facts { display: grid; align-content: start; gap: 1.1rem; font-size: var(--fs-small); }
+  .facts dd { font-size: var(--fs-body); }
+  .prose { max-width: 42rem; } .prose :global(p + p) { margin-top: 1.25em; }
+
+  .compare-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; margin-bottom: 1.25rem; }
+  .compare-head p { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-small); }
+  .compare { --split: 50%; aspect-ratio: 16 / 9; touch-action: pan-y; }
+  .compare__top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+  .compare__bar { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--gold); pointer-events: none; }
+  .compare__bar::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0.75rem; height: 3.25rem; border-radius: 2px; background: var(--gold); transform: translate(-50%, -50%); }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .compare:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+  .gallery { display: grid; gap: clamp(3.5rem, 7vw, 7.5rem); padding-block: clamp(4rem, 8vw, 8rem) var(--section); }
+  .gallery figure { width: 78%; } .gallery figure:nth-child(even) { justify-self: end; }
+  .gallery .frame { aspect-ratio: 16 / 9; }
+  figcaption { max-width: 34rem; margin-top: 1rem; }
+
+  .materials { padding-block: var(--section); }
+  .materials__in { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem var(--gap); }
+  .materials dl > div { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; gap: 0.25rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid rgb(16 24 32 / 0.2); }
+
+  .ask { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: clamp(4rem, 7vw, 7rem); }
+  .next__link { position: relative; display: flex; align-items: flex-end; height: min(60svh, 34rem); overflow: hidden; isolation: isolate; text-decoration: none; }
+  .next__img { position: absolute; inset: 0; z-index: -1; }
+  .next__img :global(picture), .next__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
+  .next__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 24 32 / 0.92), rgb(16 24 32 / 0.25) 70%); }
+  .next__link:hover .next__img :global(img) { scale: 1.035; }
+  .next__link:focus-visible { outline-offset: -4px; }
+  .next__body { display: grid; gap: 0.4rem; padding-bottom: 2.25rem; }
+  .next__body strong { font-family: var(--display); font-weight: 400; font-size: var(--fs-h2); line-height: 1; letter-spacing: -0.03em; }
+  .next__all { margin: 1.5rem 0 0; background: none; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+
+  @media (max-width: 60rem) {
+    .cover__body, .about, .materials__in { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .gallery figure { width: 100%; }
+  }
+  @media (max-width: 40rem) { .compare { aspect-ratio: 5 / 4; } .gallery .frame { aspect-ratio: 4 / 3; } }
+</style>

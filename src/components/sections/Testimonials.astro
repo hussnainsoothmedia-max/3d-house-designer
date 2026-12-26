@@ -1,0 +1,38 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import { testimonials } from '~/data/testimonials';
+---
+<section class="voices section" aria-labelledby="voices-title" data-voices data-section="voices">
+  <div class="wrap layout">
+    <h2 class="h3" id="voices-title">What clients say</h2>
+    <div class="stack" aria-live="polite">
+      {testimonials.map((t, i) => (
+        <figure class:list={['voice', { 'is-active': i === 0 }]} data-voice inert={i !== 0}>
+          {t.placeholder && <span class="tag">Placeholder, waiting for a real client quote</span>}
+          <blockquote><p>{t.quote}</p></blockquote>
+          <figcaption>{t.name}<span class="muted">{t.project}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    {testimonials.length > 1 && (
+      <div class="ctrl">
+        <button type="button" data-voice-prev aria-label="Previous quote"><ArrowLeft size={22} aria-hidden="true" /></button>
+        <button type="button" data-voice-next aria-label="Next quote"><ArrowRight size={22} aria-hidden="true" /></button>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  .layout { display: grid; grid-template-columns: 3fr 8fr auto; gap: 2rem var(--gap); align-items: start; }
+  .stack { display: grid; }
+  .voice { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(1rem); transition: opacity 0.4s, transform 0.6s var(--ease), visibility 0s 0.4s; }
+  .voice.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0.15s, 0.15s, 0s; }
+  .tag { display: inline-block; margin-bottom: 1.5rem; padding: 0.3rem 0.75rem; font-size: 0.875rem; color: var(--gold); border: 1px dashed var(--gold); border-radius: 2px; }
+  blockquote { font-family: var(--display); font-size: clamp(1.75rem, 3.5vw, 3.6rem); line-height: 1.12; letter-spacing: -0.022em; text-wrap: balance; }
+  figcaption { margin-top: 2rem; font-weight: 550; }
+  figcaption span { display: block; font-weight: 400; }
+  .ctrl { display: flex; gap: 0.5rem; }
+  .ctrl button { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 1px solid rgb(245 243 239 / 0.35); border-radius: 2px; transition: background-color 0.3s, color 0.3s; }
+  .ctrl button:hover { background: var(--white); color: var(--ink); }
+  @media (max-width: 60rem) { .layout { grid-template-columns: 1fr; } }
+</style>

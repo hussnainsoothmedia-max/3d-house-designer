@@ -1,0 +1,95 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Base from '~/layouts/Base.astro';
+import Img from '~/components/Img.astro';
+import { site } from '~/config/site';
+import { services } from '~/data/services';
+import image from '~/assets/renders/salt-d.webp';
+const endpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
+const types = [...services.map((s) => s.title), 'Not sure yet'];
+---
+<Base title="Start your project" description="Tell us about your plot, your drawings or just your idea. We reply with questions, then a fixed quotation for your house design or 3D visualization." solidHeader>
+  <section class="contact">
+    <div class="contact__main on-paper">
+      <h1 class="h2">Tell us about your house.</h1>
+      <p class="muted intro">A rough idea is enough. You don't need drawings to start.</p>
+      <form data-inquiry data-endpoint={endpoint || undefined} data-email={site.email} novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" data-field />
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" data-field />
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="type">What do you need?</label>
+          <select id="type" name="type" required aria-describedby="type-error" data-field>
+            <option value="">Choose one</option>
+            {types.map((t) => <option>{t}</option>)}
+          </select>
+          <p class="error" id="type-error"></p>
+        </div>
+        <div class="field">
+          <label for="location">Where is the project? <span>Optional</span></label>
+          <input id="location" name="location" type="text" autocomplete="address-level2" data-field />
+        </div>
+        <div class="field field--full">
+          <label for="message">About the project</label>
+          <p class="help" id="message-help">Plot size, number of rooms, budget range, deadline: whatever you know so far.</p>
+          <textarea id="message" name="message" rows="6" required minlength="20" aria-describedby="message-help message-error" data-field></textarea>
+          <p class="error" id="message-error"></p>
+        </div>
+        <div class="trap" aria-hidden="true"><label for="company">Leave this empty</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
+        <div class="field--full send">
+          <button class="btn btn--gold" type="submit"><span data-label>Send inquiry</span><ArrowRight size={18} aria-hidden="true" /></button>
+          <p class="status" role="status" data-status></p>
+        </div>
+      </form>
+      <noscript><p>The form needs JavaScript. You can also write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p></noscript>
+    </div>
+
+    <div class="contact__side">
+      <div class="contact__img"><Img src={image} alt="Timber-lined entrance of a white house beside a pool" sizes="(max-width: 60rem) 100vw, 42vw" eager /></div>
+      <div class="contact__next">
+        <h2 class="h3">What happens next</h2>
+        <ol>
+          <li>We read your message and reply with any questions.</li>
+          <li>You get a fixed quotation: views, schedule, files.</li>
+          <li>Once you agree, we start with the plot.</li>
+        </ol>
+        <p>Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; grid-template-columns: 5fr 7fr; min-height: 100svh; padding-top: var(--nav-h); }
+  .contact__side { order: -1; display: flex; flex-direction: column; background: var(--charcoal); }
+  .contact__img { flex: 1; min-height: 18rem; position: relative; }
+  .contact__img :global(picture) { position: absolute; inset: 0; } .contact__img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; }
+  .contact__next { padding: clamp(1.75rem, 3vw, 3rem) var(--gutter); }
+  .contact__next ol { display: grid; gap: 0.6rem; margin: 1.1rem 0 1.5rem; padding-left: 1.3rem; list-style: decimal; }
+  .contact__next li::marker { color: var(--gold); font-weight: 600; }
+  .contact__next a { text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .contact__main { padding: clamp(3rem, 5.5vw, 6rem) var(--gutter); }
+  .intro { margin-top: 1rem; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); max-width: 46rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .field { display: flex; flex-direction: column; min-width: 0; } .field--full { grid-column: 1 / -1; }
+  label { font-weight: 550; margin-bottom: 0.45rem; } label span { font-weight: 400; color: var(--ink-soft); margin-left: 0.4rem; }
+  .help { margin: -0.3rem 0 0.55rem; font-size: var(--fs-small); color: var(--ink-soft); }
+  input, select, textarea { width: 100%; min-height: 3.25rem; padding: 0.75rem 0.9rem; background: #fbfaf7; border: 1px solid #7d858d; border-radius: 2px; }
+  textarea { resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+  [aria-invalid='true'] { border-color: #a1260d; box-shadow: inset 0 0 0 1px #a1260d; }
+  .error { font-size: var(--fs-small); color: #a1260d; } .error:not(:empty) { margin-top: 0.4rem; }
+  .trap { position: absolute; left: -9999px; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .status { flex: 1 1 16rem; font-size: var(--fs-small); } .status[data-kind='error'] { color: #a1260d; }
+  button[disabled] { opacity: 0.6; cursor: progress; }
+  @media (max-width: 60rem) { .contact { grid-template-columns: 1fr; } .contact__side { order: 0; } .contact__img { flex: none; min-height: 0; aspect-ratio: 3 / 2; } }
+  @media (max-width: 40rem) { form { grid-template-columns: 1fr; } .send .btn { flex: 1 1 100%; } }
+</style>

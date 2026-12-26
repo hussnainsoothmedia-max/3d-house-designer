@@ -1,0 +1,49 @@
+---
+import Img from '~/components/Img.astro';
+import room from '~/assets/renders/room-d.webp';
+import { reasons } from '~/data/reasons';
+/** Notes point at real features in the render, positioned in percent of the 16:9 image. */
+const notes = [
+  { x: 27, y: 33, text: 'Formwork joints follow the real board height' },
+  { x: 62, y: 21, text: 'Shelves are filled, so the scale reads' },
+  { x: 80, y: 47, text: 'Panels stop at door height' },
+  { x: 66, y: 91, text: 'Tree shadows come from trees that are really in the model' },
+];
+---
+<section class="why on-paper section" id="why" data-section="why">
+  <div class="wrap">
+    <h2 class="h2" data-split>Look closer. Every line was a decision.</h2>
+  </div>
+  <figure class="why__figure" data-notes>
+    <div class="frame why__frame" data-mask><Img src={room} alt="Living room with a concrete chimney wall, library gallery, oak panels and a linen sofa in dappled sunlight" sizes="(max-width: 48rem) 100vw, 90vw" /></div>
+    <ol class="notes">
+      {notes.map((n, i) => <li style={`--x:${n.x}%;--y:${n.y}%`} class:list={{ flip: n.x > 70 }}><span class="dot" aria-hidden="true">{i + 1}</span><span class="txt">{n.text}</span></li>)}
+    </ol>
+  </figure>
+  <dl class="wrap reasons">
+    {reasons.map((r) => <div data-fade><dt class="h3">{r.title}</dt><dd>{r.text}</dd></div>)}
+  </dl>
+</section>
+
+<style>
+  .why h2 { max-width: 11em; }
+  .why__figure { position: relative; margin: clamp(2.5rem, 5.5vw, 5.5rem) 0 0 calc(var(--gutter) + 8vw); }
+  .why__frame { aspect-ratio: 16 / 9; }
+  .notes li { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 0.6rem; transform: translate(-0.95rem, -50%); }
+  .notes li.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 0.95rem), -50%); text-align: right; }
+  .dot { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; font-size: 0.875rem; font-weight: 600; color: var(--ink); background: var(--gold); }
+  .txt { max-width: 15rem; padding: 0.4rem 0.75rem; font-size: 0.875rem; line-height: 1.35; color: var(--white); background: rgb(16 24 32 / 0.86); border-radius: 2px; }
+
+  .reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2.5rem, 4vw, 4rem) clamp(2rem, 5vw, 5.5rem); margin-top: clamp(3.5rem, 6vw, 6rem); }
+  dt { font-size: 1.5rem; }
+  dd { margin-top: 0.6rem; color: var(--ink-soft); }
+
+  @media (max-width: 60rem) {
+    .why__figure { margin-left: 0; }
+    .txt { padding: 0; font-size: var(--fs-small); color: var(--ink-soft); background: none; max-width: none; }
+    .notes { display: grid; gap: 0.75rem; padding: 1.25rem var(--gutter) 0; }
+    .notes li, .notes li.flip { position: static; flex-direction: row; transform: none; text-align: left; }
+    .reasons { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 40rem) { .reasons { grid-template-columns: 1fr; gap: 2rem; } .why__frame { aspect-ratio: 5 / 4; } }
+</style>

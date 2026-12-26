@@ -1,0 +1,40 @@
+---
+import { Plus } from '@lucide/astro';
+import { faqs } from '~/data/faq';
+import { cta } from '~/config/site';
+---
+<section class="faq on-paper section" id="faq" data-section="faq">
+  <div class="wrap layout">
+    <div class="faq__head">
+      <h2 class="h2" data-split>Before you ask</h2>
+      <p class="muted" data-fade>If your question is not here, <a href={cta.href}>send it to us</a>. You will get an answer from the person who would do the work.</p>
+    </div>
+    <div class="faq__list">
+      {faqs.map((f, i) => (
+        <details name="faq" open={i === 0}>
+          <summary><h3>{f.q}</h3><Plus size={24} aria-hidden="true" /></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .layout { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem var(--gap); align-items: start; }
+  .faq__head { position: sticky; top: calc(var(--nav-h) + 2rem); }
+  .faq__head p { max-width: 24rem; margin-top: 1.5rem; }
+  .faq__head a { color: var(--ink); text-underline-offset: 0.2em; }
+  details { interpolate-size: allow-keywords; border-top: 1px solid rgb(16 24 32 / 0.2); }
+  details:last-child { border-bottom: 1px solid rgb(16 24 32 / 0.2); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.35rem 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font-size: clamp(1.25rem, 1.65vw, 1.6rem); line-height: 1.25; letter-spacing: -0.01em; }
+  summary :global(svg) { flex: none; transition: rotate 0.5s var(--ease); }
+  details[open] summary :global(svg) { rotate: 135deg; }
+  details p { max-width: 40rem; padding: 0 3rem 1.75rem 0; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content { height: 0; overflow: clip; transition: height 0.5s var(--ease), content-visibility 0.5s allow-discrete; }
+    details[open]::details-content { height: auto; }
+  }
+  @media (max-width: 60rem) { .layout { grid-template-columns: 1fr; } .faq__head { position: static; } }
+</style>

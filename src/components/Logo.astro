@@ -1,0 +1,12 @@
+---
+import { site } from '~/config/site';
+/** The wordmark stands on a ground line: the heaviest line in any elevation drawing. */
+---
+<span class="logo">{site.name}</span>
+<style>
+  .logo {
+    position: relative; display: inline-block; padding-bottom: 0.18em;
+    font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1; letter-spacing: -0.02em;
+  }
+  .logo::after { content: ''; position: absolute; left: 0; right: -1.1em; bottom: 0; height: 2px; background: currentColor; }
+</style>

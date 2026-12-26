@@ -1,0 +1,78 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import ArtPicture from '~/components/ArtPicture.astro';
+import { cta } from '~/config/site';
+import render from '~/assets/renders/lw-front-dusk.webp';
+import renderPortrait from '~/assets/renders/lw-front-dusk-m.webp';
+import lines from '~/assets/renders/lw-lines.webp';
+import linesPortrait from '~/assets/renders/lw-lines-m.webp';
+---
+<section class="hero" id="home" data-hero data-section="home">
+  <div class="hero__media" data-hero-media>
+    <ArtPicture landscape={render} portrait={renderPortrait} alt="Long Water House at dusk: a concrete upper floor above a lit glass living room and a pool" priority />
+  </div>
+  {/* The same camera as a line drawing. The render is developed over it on load. */}
+  <div class="hero__media hero__lines" data-hero-lines aria-hidden="true">
+    <ArtPicture landscape={lines} portrait={linesPortrait} alt="" priority />
+  </div>
+  <span class="hero__edge" data-hero-edge aria-hidden="true"></span>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__body wrap">
+    <h1 class="hero__title">
+      <span class="row"><span data-hero-row>Architecture, imagined.</span></span>
+      <span class="row"><span data-hero-row>Spaces, designed.</span></span>
+    </h1>
+    <div class="hero__side" data-hero-side>
+      <p>We transform architectural concepts into immersive 3D visual experiences, bringing your dream spaces to life before construction begins.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href={cta.href}>{cta.label}<ArrowRight size={18} aria-hidden="true" /></a>
+        <a class="btn btn--line" href="#projects">Explore our projects</a>
+      </div>
+    </div>
+  </div>
+  <span class="hero__scroll" data-hero-scroll aria-hidden="true"></span>
+</section>
+
+<style>
+  .hero { position: relative; display: flex; align-items: flex-end; min-height: max(38rem, 100svh); overflow: hidden; isolation: isolate; background: var(--midnight); }
+  .hero__media { position: absolute; inset: 0; z-index: -3; will-change: transform; }
+  .hero__media :global(picture), .hero__media :global(img) { width: 100%; height: 100%; }
+  .hero__media :global(img) { object-fit: cover; object-position: 62% 24%; }
+  .hero__lines { z-index: -2; display: none; background: var(--midnight); }
+  :global(.motion) .hero__lines { display: block; }
+  .hero__edge { position: absolute; inset: 0 auto 0 0; z-index: -1; width: 2px; background: var(--gold); opacity: 0; }
+  .hero__shade { position: absolute; inset: 0; z-index: -1; --nav-shade: linear-gradient(to bottom, rgb(16 24 32 / 0.62), transparent 9.5rem); background: var(--nav-shade), linear-gradient(to top, rgb(16 24 32 / 0.92) 5%, rgb(16 24 32 / 0.55) 27%, transparent 60%); }
+
+  .hero__body { display: grid; grid-template-columns: 1fr minmax(18rem, 24.5rem); align-items: end; gap: 2rem clamp(2rem, 5vw, 6rem); width: 100%; padding-block: calc(var(--nav-h) + 40svh) clamp(2.25rem, 4.6vh, 3.5rem); }
+  .hero__title { font-size: var(--fs-hero); line-height: 1.02; letter-spacing: -0.04em; text-wrap: nowrap; }
+  .row { display: block; overflow: hidden; padding: 0.04em 0.06em 0.14em; margin: -0.04em -0.06em -0.14em; }
+  .row > span { display: block; }
+  .hero__side p { max-width: 24.5rem; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .hero__scroll { position: absolute; left: 50%; bottom: 0; width: 1px; height: 2.6rem; overflow: hidden; }
+  .hero__scroll::after { content: ''; position: absolute; inset: 0; background: var(--gold); }
+  :global(.motion) .hero__scroll::after { animation: drip 2.4s var(--ease) infinite; }
+  @keyframes drip { 0% { transform: translateY(-100%); } 55%, 70% { transform: none; } 100% { transform: translateY(100%); } }
+
+  /* Starting state for the load sequence. scripts/hero.ts plays it; the animation below is the safety net. */
+  :global(.motion) .hero [data-hero-row] { transform: translateY(115%); animation: rescue 0s 4.5s forwards; }
+  :global(.motion) .hero [data-hero-side] { opacity: 0; animation: rescue 0s 4.5s forwards; }
+  :global(.motion) .hero .hero__lines { animation: gone 0s 6s forwards; }
+  @keyframes rescue { to { transform: none; opacity: 1; } }
+  @keyframes gone { to { visibility: hidden; } }
+
+  @media (max-width: 64rem) {
+    .hero__body { grid-template-columns: 1fr; padding-top: calc(var(--nav-h) + 46svh); }
+    .hero__title { font-size: clamp(2.35rem, 9.6vw, 6rem); }
+    .hero__side p { max-width: 34rem; }
+    .hero__scroll { display: none; }
+  }
+  /* Portrait screens: the picture keeps the upper part, the words get solid ground below the house. */
+  @media (max-aspect-ratio: 4/5) {
+    .hero__media { bottom: 26%; }
+    .hero__media :global(img) { object-position: 50% 60%; }
+    .hero__shade { background: var(--nav-shade), linear-gradient(to top, var(--midnight) 26.5%, rgb(16 24 32 / 0.62) 37%, transparent 60%); }
+  }
+  @media (max-width: 30rem) { .hero__cta .btn { flex: 1 1 100%; } }
+</style>

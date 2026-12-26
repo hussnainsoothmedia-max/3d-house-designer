@@ -1,0 +1,31 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Img from '~/components/Img.astro';
+import { cta, site } from '~/config/site';
+import pavilion from '~/assets/renders/pavilion-b.webp';
+---
+<section class="final" data-section="final">
+  <div class="final__media" aria-hidden="true"><div data-parallax><Img src={pavilion} alt="" sizes="max(100vw, 160vh)" /></div></div>
+  <div class="wrap final__body">
+    <h2 data-split>Let's bring your vision to life.</h2>
+    <div data-fade>
+      <p class="lede">Have a house design in mind? Let's transform your ideas into a visual experience.</p>
+      <div class="final__cta">
+        <a class="btn btn--gold" href={cta.href}>{cta.label}<ArrowRight size={18} aria-hidden="true" /></a>
+        <a class="btn btn--line" href={`mailto:${site.email}`}>Contact our studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .final { position: relative; display: flex; align-items: flex-start; min-height: max(36rem, 100svh); overflow: hidden; isolation: isolate; background: var(--midnight); }
+  .final__media { position: absolute; inset: 0; z-index: -1; }
+  .final__media > div { position: absolute; inset: -6% 0; }
+  .final__media :global(picture), .final__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; }
+  .final__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(16 24 32 / 0.9), rgb(16 24 32 / 0.55) 42%, rgb(16 24 32 / 0) 66%, rgb(16 24 32 / 0) 74%, var(--midnight)); }
+  .final__body { display: grid; grid-template-columns: 1fr minmax(18rem, 27rem); gap: 2rem clamp(2rem, 5vw, 6rem); align-items: end; width: 100%; padding-top: clamp(5.5rem, 9vw, 9rem); }
+  h2 { font-size: clamp(2.65rem, 6.6vw, 7.25rem); line-height: 1.04; letter-spacing: -0.035em; max-width: 8.5em; }
+  .final__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  @media (max-width: 60rem) { .final__body { grid-template-columns: 1fr; } }
+  @media (max-width: 30rem) { .final__cta .btn { flex: 1 1 100%; } }
+</style>

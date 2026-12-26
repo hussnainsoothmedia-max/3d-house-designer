@@ -1,0 +1,70 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Logo from './Logo.astro';
+import { cta, nav, site } from '~/config/site';
+interface Props { solid?: boolean }
+const { solid = false } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href: string) => (href === path ? 'page' : undefined);
+---
+<header class:list={['header', { 'is-solid': solid }]} data-header data-solid={solid ? '' : undefined}>
+  <div class="header__bar wrap">
+    <a class="header__home" href="/" aria-label={`${site.name}, home`}><Logo /></a>
+    <nav class="header__nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} data-nav={item.section} aria-current={current(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn--gold header__cta" href={cta.href}>{cta.label}</a>
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="vh" data-menu-label>Open menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <ul>{nav.map((item) => <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>)}</ul>
+    </nav>
+    <a class="btn btn--gold" href={cta.href}>{cta.label}<ArrowRight size={18} aria-hidden="true" /></a>
+  </div>
+</header>
+
+<style>
+  .header { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--white); }
+  .header::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--midnight);
+    border-bottom: 1px solid rgb(245 243 239 / 0.1); opacity: 0; transition: opacity 0.45s;
+  }
+  .header.is-solid::before, .header.is-open::before { opacity: 1; }
+  .header__bar { display: flex; align-items: center; gap: 2rem; height: var(--nav-h); }
+  .header__home { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; margin-right: auto; padding-right: 1.6rem; }
+  .header__nav ul { display: flex; gap: clamp(1.1rem, 2.2vw, 2.4rem); }
+  .header__nav a { position: relative; display: block; padding: 0.7rem 0; font-size: var(--fs-small); text-decoration: none; }
+  .header__nav a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0.45rem; height: 1px; background: var(--gold);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.5s var(--ease);
+  }
+  .header__nav a:hover::after, .header__nav a[aria-current]::after { transform: scaleX(1); }
+  .header__cta { min-height: 2.75rem; padding: 0.5rem 1.15rem; font-size: var(--fs-small); }
+  .header__toggle { display: none; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; }
+  .bars, .bars::after { display: block; width: 1.5rem; height: 2px; margin: auto; background: currentColor; transition: transform 0.4s var(--ease); }
+  .bars { position: relative; transform: translateY(-4px); }
+  .bars::after { content: ''; position: absolute; inset: 0; transform: translateY(8px); }
+  .is-open .bars { transform: rotate(45deg); }
+  .is-open .bars::after { transform: rotate(-90deg); }
+  .menu { display: none; }
+
+  @media (max-width: 60rem) {
+    .header__nav, .header__cta { display: none; }
+    .header__toggle { display: block; }
+    .menu:not([hidden]) {
+      position: fixed; inset: var(--nav-h) 0 0; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+      padding: 1.5rem var(--gutter) max(1.5rem, env(safe-area-inset-bottom)); background: var(--midnight); overflow-y: auto;
+    }
+    .menu li + li { border-top: 1px solid rgb(245 243 239 / 0.12); }
+    .menu li a { display: block; padding: 0.7rem 0; font-family: var(--display); font-size: clamp(1.75rem, 8vw, 2.4rem); line-height: 1.2; letter-spacing: -0.02em; text-decoration: none; }
+    .menu li a[aria-current] { color: var(--gold); }
+  }
+</style>

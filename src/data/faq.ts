@@ -1,0 +1,8 @@
+export const faqs = [
+  { q: 'What information do you need to start a house design project?', a: 'Your plot size and location, a rough budget, and a list of the rooms you need. Photos of the site help a lot, and so do pictures of houses you like. If you already have drawings, send them as PDF, DWG or SKP. If you only have an idea, that is enough for a first conversation.' },
+  { q: 'Do you provide 3D exterior and interior visualization?', a: 'Yes, both. They come from the same model, so the window you see from the garden is the same window you see from the sofa. You can order exteriors only, interiors only, or the full house.' },
+  { q: 'Can you customize a design according to my requirements?', a: 'Every design starts from your brief, not from a catalog. The projects on this site show how we think. Yours will follow your plot, your climate and the way your family lives.' },
+  { q: 'How long does an architectural visualization project take?', a: 'It depends on the size of the house and the number of views. We put a dated schedule in your quotation, so you know when each review falls before you commit to anything.' },
+  { q: 'Can I request revisions?', a: 'Yes. You review the work three times: at massing, at the clay model, and at the draft renders. The number of revision rounds is written into your quotation. Changes are quickest at the massing stage.' },
+  { q: 'How can I get a project quotation?', a: 'Send us a short description through the contact page. We reply with any questions we have, then a fixed quotation that lists the views, the schedule and the files you will receive.' },
+];

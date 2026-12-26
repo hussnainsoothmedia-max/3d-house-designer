@@ -1,0 +1,32 @@
+---
+import Base from '~/layouts/Base.astro';
+import Hero from '~/components/sections/Hero.astro';
+import Intro from '~/components/sections/Intro.astro';
+import Projects from '~/components/sections/Projects.astro';
+import Showcase from '~/components/sections/Showcase.astro';
+import Services from '~/components/sections/Services.astro';
+import Process from '~/components/sections/Process.astro';
+import Why from '~/components/sections/Why.astro';
+import Testimonials from '~/components/sections/Testimonials.astro';
+import Faq from '~/components/sections/Faq.astro';
+import FinalCta from '~/components/sections/FinalCta.astro';
+import { site } from '~/config/site';
+import { services } from '~/data/services';
+
+const schema = [
+  { '@type': 'WebSite', name: site.name, url: Astro.site?.href, publisher: { '@id': new URL('/#studio', Astro.site).href } },
+  { '@type': 'OfferCatalog', name: 'Services', itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })) },
+];
+---
+<Base schema={schema}>
+  <Hero />
+  <Intro />
+  <Projects />
+  <Showcase />
+  <Services />
+  <Process />
+  <Why />
+  {site.showTestimonials && <Testimonials />}
+  <Faq />
+  <FinalCta />
+</Base>

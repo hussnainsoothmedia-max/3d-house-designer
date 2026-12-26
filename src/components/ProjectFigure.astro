@@ -1,0 +1,63 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Img from './Img.astro';
+interface Props { project: CollectionEntry<'projects'>; sizes: string }
+const { project, sizes } = Astro.props;
+const { data, id } = project;
+// The clay model is only fetched when someone asks for it.
+const clay = await getImage({ src: data.model, format: 'webp', width: 1440, quality: 74 });
+---
+<article class="project" data-project>
+  <div class="frame project__frame" data-mask>
+    <div class="project__zoom" data-parallax>
+      <Img src={data.cover} alt={data.coverAlt} sizes={sizes} focus={data.focus} name={`cover-${id}`} />
+      <div class="project__clay" data-clay={clay.src} data-focus={data.focus} aria-hidden="true"></div>
+    </div>
+    <button class="project__toggle" type="button" aria-pressed="false" data-clay-toggle>
+      <span data-clay-label>Show model</span><span class="vh"> of {data.title}</span>
+    </button>
+  </div>
+  <div class="project__info">
+    <div>
+      <h3 class="h3"><a href={`/projects/${id}/`}>{data.title}</a></h3>
+      <p class="project__meta">{data.category}<span>{data.setting}. {data.status}, {data.year}.</span></p>
+    </div>
+    <p class="project__sum muted">{data.summary}</p>
+    <span class="project__go" aria-hidden="true">View project<ArrowUpRight size={18} /></span>
+  </div>
+</article>
+
+<style>
+  .project { position: relative; }
+  .project__frame { aspect-ratio: var(--ratio, 3 / 2); }
+  .project__zoom { position: absolute; inset: -5% 0; }
+  .project__zoom :global(img) { transition: scale 1.4s var(--ease); }
+  .project__clay {
+    position: absolute; inset: 0; background-size: cover; opacity: 0; transition: opacity 0.35s, scale 1.4s var(--ease);
+    --r: 0px; mask-image: radial-gradient(circle var(--r) at var(--mx, 50%) var(--my, 50%), #000 calc(100% - 1.5px), transparent 100%);
+  }
+  .project__clay.is-on { opacity: 1; }
+  .project__clay.is-full { mask-image: none; opacity: 1; }
+  @media (hover: hover) { .project:hover :global(img), .project:hover .project__clay { scale: 1.035; } }
+
+  .project__toggle {
+    position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 2; min-height: 2.75rem; padding: 0.4rem 1rem;
+    font-size: var(--fs-small); background: rgb(16 24 32 / 0.86); border-radius: 2px;
+  }
+  @media (hover: hover) and (pointer: fine) { .project__toggle:not(:focus-visible) { opacity: 0; pointer-events: none; } }
+
+  .project__info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem 2.5rem; padding: 1.25rem var(--cap-end, var(--cap, 0)) 0 var(--cap, 0); }
+  .project__info > div { flex: 1 1 15rem; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  h3 a:focus-visible { outline: none; }
+  .project:has(h3 a:focus-visible) { outline: 2px solid var(--gold); outline-offset: 6px; }
+  .project__meta { margin-top: 0.5rem; font-size: var(--fs-small); }
+  .project__meta span { display: block; color: var(--grey); }
+  .project__sum { flex: 1 1 17rem; max-width: 27rem; }
+  .project__go { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 550; }
+  .project__go :global(svg) { color: var(--gold); transition: transform 0.45s var(--ease); }
+  .project:hover .project__go :global(svg) { transform: translate(3px, -3px); }
+</style>

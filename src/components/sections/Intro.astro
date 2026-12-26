@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown } from '@lucide/astro';
+import Img from '~/components/Img.astro';
+import elevation from '~/assets/renders/lw-elevation.webp';
+import gable from '~/assets/renders/gables-b.webp';
+---
+<section class="intro on-paper" id="about" data-section="about">
+  <div class="wrap intro__head">
+    <h2 class="h2" data-split>Designing spaces beyond imagination.</h2>
+    <div class="intro__text" data-fade>
+      <p class="lede">Groundline is a 3D design studio for houses. We work out what a home should be, model it to the last window frame, and show it to you in the light it will stand in.</p>
+      <p class="muted">Most people cannot read a floor plan, and nobody should have to. A house is the largest thing most families ever buy, so you deserve to see it first. If something is wrong, we would rather you notice it in a render than in concrete.</p>
+    </div>
+  </div>
+
+  {/* A true front elevation, extracted from the same 3D model as the hero. Levels are the model's real heights. */}
+  <figure class="elevation">
+    <div class="elevation__sheet" data-elevation>
+      <Image src={elevation} alt="Front elevation drawing of Long Water House" widths={[900, 1440, 2160, 2880]} sizes="(max-width: 48rem) 170vw, 88vw" format="webp" quality={82} />
+      <ul class="levels" aria-label="Heights above ground">
+        <li style="--y: 18.9%"><span>+7.38 m</span></li>
+        <li style="--y: 48.2%"><span>+3.90 m</span></li>
+      </ul>
+    </div>
+    <span class="elevation__ground" data-ground aria-hidden="true"></span>
+    <figcaption class="wrap muted">Front elevation of Long Water House, drawn directly from the 3D model.</figcaption>
+  </figure>
+
+  <div class="wrap intro__pair">
+    <div class="frame intro__image" data-mask>
+      <div data-parallax><Img src={gable} alt="Glazed timber gable glowing in a misty forest" sizes="(max-width: 48rem) 100vw, 42vw" focus="50% 50%" /></div>
+    </div>
+    <div class="intro__note">
+      <p class="h3" data-split>A plan tells you where the walls are. A render tells you whether you want to live there.</p>
+      <p class="muted" data-fade>So we treat every image as a decision tool first and a beautiful picture second. Sun angle, sill height, the view from the sofa: if it matters in the finished house, it is in the model.</p>
+      <a class="link" href="#process" data-fade>See how we work<ArrowDown size={18} aria-hidden="true" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { padding-block: var(--section); overflow: clip; }
+  .intro__head { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem var(--gap); align-items: end; }
+  .intro__text { display: grid; gap: 1.25rem; max-width: 33rem; }
+
+  .elevation { margin-top: clamp(3.5rem, 7vw, 7rem); }
+  .elevation__sheet { position: relative; width: 88%; margin-inline: auto; aspect-ratio: 2880 / 640; overflow: hidden; }
+  /* The sheet is cropped at ground level, so the drawing stands on the line below it. */
+  .elevation__sheet :global(img) { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+  .elevation__ground { display: block; height: 3px; background: var(--ink); transform-origin: 0 50%; }
+  .levels { position: absolute; inset: 0; }
+  .levels li { position: absolute; right: 0; top: var(--y); width: 12%; border-top: 1px solid var(--gold-ink); }
+  .levels span { position: absolute; right: 0; bottom: 0.3rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--gold-ink); white-space: nowrap; }
+  figcaption { margin-top: 1rem; font-size: var(--fs-small); }
+
+  .intro__pair { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: end; margin-top: var(--section); }
+  .intro__image { grid-column: 1 / 6; aspect-ratio: 4 / 5; }
+  .intro__image > div { position: absolute; inset: -7% 0; }
+  .intro__note { grid-column: 7 / 12; display: grid; justify-items: start; gap: 1.5rem; }
+  .intro__note .muted { max-width: 30rem; }
+
+  @media (max-width: 60rem) {
+    .intro__head { grid-template-columns: 1fr; }
+    .intro__image { grid-column: 1 / 7; } .intro__note { grid-column: 7 / 13; }
+  }
+  @media (max-width: 48rem) {
+    .elevation__sheet { width: 170vw; margin-left: -14vw; }
+    .levels li { right: 34.6%; width: 7.2%; }
+    .intro__image, .intro__note { grid-column: 1 / -1; }
+    .intro__note { margin-top: 1.25rem; }
+  }
+</style>

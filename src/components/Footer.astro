@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '~/config/site';
+import { services } from '~/data/services';
+const socials = site.socials.filter((s) => s.url);
+---
+<footer class="footer wrap">
+  <div class="footer__grid">
+    <div class="footer__about">
+      <a href="/" aria-label={`${site.name}, home`}><Logo /></a>
+      <p class="muted">We design houses in 3D and render them before they are built.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Pages</h2>
+      <ul>{nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>Services</h2>
+      <ul>{services.map((s) => <li><a href="/#services">{s.title}</a></li>)}</ul>
+    </div>
+    <div class="footer__contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+        {site.location && <li class="muted">{site.location}</li>}
+        {socials.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="footer__base muted">© {new Date().getFullYear()} {site.name}. Every house on this site is an original model and render.</p>
+</footer>
+<style>
+  .footer { padding-block: clamp(4rem, 7vw, 7rem) 2rem; background: var(--midnight); }
+  .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1.3fr 1.3fr; gap: 3rem var(--gap); }
+  .footer__about p { max-width: 18rem; margin-top: 1rem; }
+  .footer__about a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-right: 1.6rem; text-decoration: none; }
+  h2 { font-family: var(--text); font-size: var(--fs-small); font-weight: 600; margin-bottom: 0.65rem; }
+  li a, li.muted { display: inline-block; padding: 0.3rem 0; font-size: var(--fs-small); color: var(--grey); text-decoration: none; overflow-wrap: anywhere; transition: color 0.3s; }
+  li a:hover { color: var(--white); }
+  .footer__base { margin-top: clamp(3rem, 6vw, 6rem); padding-top: 1.5rem; border-top: 2px solid rgb(245 243 239 / 0.85); font-size: 0.875rem; }
+  @media (max-width: 60rem) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__about { grid-column: 1 / -1; } li a, li.muted { padding: 0.55rem 0; } }
+  @media (max-width: 40rem) { .footer__contact { grid-column: 1 / -1; } }
+  
+</style>
