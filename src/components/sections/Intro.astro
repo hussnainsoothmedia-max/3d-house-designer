@@ -68,6 +68,7 @@ import gable from '~/assets/renders/gables-b.webp';
   @media (max-width: 48rem) {
     .elevation__sheet { width: 170vw; margin-left: -14vw; }
     .levels li { right: 34.6%; width: 7.2%; }
+    .levels li:last-child { display: none; } /* it would sit on the furniture; the ground line already marks zero */
     .intro__image, .intro__note { grid-column: 1 / -1; }
     .intro__note { margin-top: 1.25rem; }
   }
